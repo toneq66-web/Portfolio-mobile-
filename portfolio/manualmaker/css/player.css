@@ -1,0 +1,45 @@
+/* =========================================================
+   게임 화면 — 캔버스 + 위 버튼 + 완료 카드
+   ========================================================= */
+.player { position: absolute; inset: 0; background: #f7f5f0; overflow: hidden; }
+.pl-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  touch-action: none;                       /* 터치 드래그 시 화면 스크롤 · 확대 막기 */
+  user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none;              /* 길게 눌러도 메뉴 안 뜸 */
+  -webkit-tap-highlight-color: transparent;
+}
+.pl-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; pointer-events: none; }
+.pl-btn {
+  pointer-events: auto;
+  border: 0; background: rgba(17,17,17,.06); color: rgba(17,17,17,.6);
+  padding: 6px 12px; border-radius: 99px; font-size: 13px; cursor: pointer;
+}
+.pl-btn:hover { background: rgba(17,17,17,.12); color: #111; }
+
+/* 완료 화면 — 배경이 서서히 덮고, 글자가 하나씩 떠오름 */
+.pl-clear {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 16px;
+  background: rgba(247,245,240,.94);
+  animation: fade .6s ease both;
+  overflow-y: auto;
+}
+.pl-clear[hidden] { display: none; }
+@keyframes fade { from { opacity: 0; } }
+.pc-card { text-align: center; max-width: 420px; width: 100%; }
+.pc-card > * { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
+.pc-name { margin: 0; font-size: 14px; color: rgba(17,17,17,.5); }
+.pc-title { font-size: 56px; font-weight: 900; margin: 0; letter-spacing: -2px; }
+.pc-sub { margin: 0 0 16px; color: #444; }
+.pc-steps { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 14px; }
+.pc-check { color: var(--blue); font-weight: 900; margin-right: 4px; }
+.pc-stats { margin: 0 0 12px; color: rgba(17,17,17,.5); font-size: 14px; }
+.pc-reward { display: inline-block; margin: 0 0 22px; background: var(--orange); color: #fff; font-weight: 700; padding: 6px 16px; border-radius: 99px; }
+.pc-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.pc-btn { height: 48px; padding: 0 22px; border-radius: 6px; font-weight: 700; cursor: pointer; border: 1px solid #111; background: transparent; }
+.pc-btn.is-primary { background: #111; color: #fff; }
+@media (max-height: 420px) {
+  .pc-title { font-size: 36px; }
+  .pc-sub, .pc-steps { margin-bottom: 6px; }
+  .pc-reward { margin-bottom: 10px; }
+}
