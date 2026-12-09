@@ -421,6 +421,9 @@
   }
   /* 이름·메뉴·작품 목록 색: 각자 놓인 자리의 사진이 어두우면 흰색, 아니면 검정 */
   // 이름·메뉴·작품 설명은 통째로, 작품 목록은 한 줄씩 따로 잼 (한 목록 안에서도 사진 밝기가 다를 수 있어서)
+  // 폰 세로 화면: 메인 사진을 자르지 않고 가로폭에 맞춤 (style.css의 같은 조건과 짝)
+  const FIT_W = matchMedia('(max-width: 820px) and (orientation: portrait)');
+  const PHOTO_Y = 0.42;   // 사진 세로 위치 (0 = 맨 위, 0.5 = 가운데) — style.css --photo-y 와 같게
   const toneEls = () => [document.querySelector('.mark'), document.querySelector('.menu'), info, ...$$('.ix', index)];
   const darkCache = new Map();
   addEventListener('resize', () => updateMark());
@@ -436,8 +439,10 @@
         await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = U(v); });
         darkCache.set(v, im);
       }
-      const W = innerWidth, H = innerHeight, iw = im.naturalWidth, ih = im.naturalHeight;
-      const k = Math.max(W / iw, H / ih), ox = (W - iw * k) / 2, oy = (H - ih * k) / 2;   // 화면 가득(cover)일 때 위치
+      const sr = stage.getBoundingClientRect(), W = sr.width, H = sr.height, iw = im.naturalWidth, ih = im.naturalHeight;
+      let k, ox, oy;
+      if (FIT_W.matches) { k = W / iw; ox = 0; oy = (H - ih * k) * PHOTO_Y; }          // 폰 세로: 가로폭에 맞춤 (CSS와 같은 자리)
+      else { k = Math.max(W / iw, H / ih); ox = (W - iw * k) / 2; oy = (H - ih * k) / 2; }   // 화면 가득(cover)일 때 위치
       const cv = Object.assign(document.createElement('canvas'), { width: 48, height: 24 });
       const backdrop = getComputedStyle(document.documentElement).getPropertyValue('--photo-bg').trim() || '#e6e5e1';   // 사진 뒤 바탕색 (CSS와 같은 값)
       const ctx = cv.getContext('2d', { willReadFrequently: true });
@@ -445,7 +450,7 @@
         const r = el?.getBoundingClientRect();
         if (!r || !r.width) return false;
         const p = el.classList.contains('ix') ? 2 : 12;   // 목록 줄은 바로 그 줄만
-        const x = r.left - p, y = r.top - p, w = r.width + p * 2, h = r.height + p * 2;
+        const x = r.left - sr.left - p, y = r.top - sr.top - p, w = r.width + p * 2, h = r.height + p * 2;
         // 투명한 사진(PNG·WebP)은 실제 화면처럼 바탕색 위에 얹어서 잼 (투명 = 검정으로 계산되지 않게)
         ctx.fillStyle = backdrop;
         ctx.fillRect(0, 0, 48, 24);
@@ -460,6 +465,7 @@
   }
   let markToken = 0;
   async function updateMark() {
+    stage.style.setProperty('--ixw', index.offsetWidth + 'px');   // 작품 설명이 오른쪽 목록과 안 겹치게 (모바일)
     const my = ++markToken, res = await darkUnder(C.projects[target]?.bg);
     if (my !== markToken) return;
     toneEls().forEach((el, n) => el?.classList.toggle('on-dark', !!res[n]));

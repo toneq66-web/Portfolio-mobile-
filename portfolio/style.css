@@ -437,6 +437,12 @@ body.editing .ds-title-tools { display: flex; gap: 6px; }
 /* 올린 사이트(보기 전용): 편집 버튼·도구 없음 */
 body.view-only .edit-toggle, body.view-only .toolbar, body.view-only .edit-only { display: none !important; }
 
+/* ───── 폰 세로: 메인 사진을 자르지 않고 가로폭에 맞춤 (main.js FIT_W·PHOTO_Y와 짝) ───── */
+@media (max-width: 820px) and (orientation: portrait) {
+  .stage { --photo-y: 42%; background: var(--photo-bg); }
+  .bg > .img-inner { background-size: 100% auto !important; background-position: center var(--photo-y) !important; }
+}
+
 /* ───── 모바일 ───── */
 @media (max-width: 820px) {
   :root { --dl: 0px; --gut: 20px; --pad: 20px; }
@@ -450,7 +456,12 @@ body.view-only .edit-toggle, body.view-only .toolbar, body.view-only .edit-only 
   .brand { font-size: 30px; }
   .tagline { font-size: 13px; }
   .headline { font-size: 14px; margin-top: 14px; }
-  .index { display: none; }   /* 모바일: 위아래로 밀어서 작품 넘김 */
+  /* 작품 목록: 모바일에서도 오른쪽 아래 (누르기 쉽게 줄 간격 넓게), 설명은 그 왼쪽까지만 */
+  .index { bottom: calc(var(--pad) - 8px + env(safe-area-inset-bottom)); max-height: 50svh; }
+  .ix { padding: 8px 0 8px 12px; gap: 10px; font-size: 12px; }
+  .ix-name { min-width: 0; }
+  .ix.on .ix-n::before { width: 14px; }
+  .info { right: calc(var(--pad) + var(--ixw, 0px) + 16px); }
 
   /* 위 메뉴 */
   .topnav { padding: calc(14px + env(safe-area-inset-top)) var(--pad) 14px; }
