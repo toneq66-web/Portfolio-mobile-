@@ -175,10 +175,8 @@ body.editing .stage { cursor: default; }
 /* 작품 설명 글자: 기본 검정, 그 자리 사진이 어두울 때만 흰색 (편집 모드에서 작품마다 색을 따로 정할 수도 있음) */
 .info { color: var(--text); transition: color .6s var(--ease); }
 .info .tagline { color: var(--sub); }
-.info .count { color: var(--muted); }
 .info.on-dark { color: #fff; }
 .info.on-dark .tagline { color: rgba(255,255,255,.82); }
-.info.on-dark .count { color: rgba(255,255,255,.7); }
 .info > * { transition: color .6s var(--ease), opacity 500ms var(--ease), transform 700ms var(--ease); }
 /* 아래쪽 옅은 그늘은 흰 글자일 때만 (검정 글자 밑을 어둡게 하지 않게) */
 .shade { opacity: 0; transition: opacity .6s var(--ease); }
@@ -191,10 +189,10 @@ body.editing .stage { cursor: default; }
 .info > :nth-child(3) { transition-delay: 100ms; }
 .info > :nth-child(4) { transition-delay: 150ms; }
 
-.count { font-size: 11px; font-weight: 500; letter-spacing: .1em; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 14px; }
-.brand { font-size: clamp(26px, 2.8vw, 38px); font-weight: 300; letter-spacing: -.025em; position: relative; }
-.tagline { font-size: clamp(11px, 1vw, 13px); margin-top: 8px; color: var(--sub); }
-.headline { font-size: clamp(13px, 1.1vw, 15px); font-weight: 500; line-height: 1.55; margin-top: 18px; }
+.brand { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.2; height: 1.2em; font-weight: 300; letter-spacing: -.025em; position: relative; }   /* 글꼴이 달라도 이름 자리 높이는 항상 같게 */
+.brand-text { display: block; white-space: nowrap; }
+.tagline { font-size: clamp(11px, 1vw, 13px); line-height: 1.5; min-height: 1.5em; margin-top: 8px; color: var(--sub); }   /* 부제목 1줄 자리 항상 확보 */
+.headline { font-size: clamp(13px, 1.1vw, 15px); font-weight: 500; line-height: 1.55; min-height: 3.1em; margin-top: 18px; }   /* 줄설명 2줄 자리 항상 확보 → 작품이 바뀌어도 로고 높이가 그대로 */
 
 /* 작품 목록 — 오른쪽 아래 (반전 색) */
 .index {
@@ -284,9 +282,9 @@ body.editing .d-img.empty { outline: 1px dashed rgba(37,99,235,.5); outline-offs
 .d-nav-thumb > .img-inner { transition: transform .8s var(--ease); }
 .d-nav-btn:hover .d-nav-thumb > .img-inner { transform: translate(-50%, -50%) scale(1.05); }
 .d-nav-txt small { display: block; font-size: 10px; letter-spacing: .16em; color: var(--muted); margin-bottom: 8px; transition: color .35s var(--ease); }
-.d-nav-txt b { font-size: clamp(18px, 1.8vw, 26px); font-weight: 300; letter-spacing: -.02em; color: var(--text); }
+.d-nav-txt b { display: block; font-size: clamp(18px, 1.8vw, 26px); line-height: 1.2; font-weight: 300; letter-spacing: -.02em; color: var(--text); }
 .d-nav-btn:hover small { color: var(--text); }
-.d-nav-logo { display: block; height: clamp(26px, 2.6vw, 40px); width: auto; max-width: 100%; object-fit: contain; }
+.d-nav-logo { display: block; height: 1.2em;   /* 글자 이름 한 줄과 같은 높이 */ width: auto; max-width: 100%; object-fit: contain; }
 .d-nav-btn.prev .d-nav-logo { object-position: left center; }
 .d-nav-btn.next .d-nav-logo { object-position: right center; margin-left: auto; }
 
@@ -312,13 +310,13 @@ body.editing .d-img.empty { outline: 1px dashed rgba(37,99,235,.5); outline-offs
 .ds-back span { display: inline-block; letter-spacing: 0; transition: transform .3s var(--ease); }
 .ds-back:hover { opacity: 1; }
 .ds-back:hover span { transform: translateX(-3px); }
-.ds-brand { font-size: clamp(26px, 2.8vw, 38px); font-weight: 300; letter-spacing: -.025em; color: var(--text) !important; }
-.ds-logo { display: block; height: clamp(30px, 3.4vw, 52px); width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+.ds-brand { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.2; font-weight: 300; letter-spacing: -.025em; color: var(--text) !important; }
+.ds-logo { display: block; height: calc(clamp(26px, 2.8vw, 38px) * 1.2);   /* 글자 제목(.ds-brand) 한 줄과 같은 높이 */ width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
 .ds-tag { font-size: clamp(11px, 1vw, 13px); color: var(--sub) !important; margin-top: 8px; }
 .ds-meta { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; row-gap: 14px; font-size: clamp(12px, 1vw, 14px); }
 .ds-meta dt { color: var(--muted); font-size: .78em; letter-spacing: .12em; text-transform: uppercase; padding-top: .2em; }
-.ds-meta dd { color: var(--text); font-weight: 500; }
-.ds-desc { font-size: clamp(11px, .85vw, 13px); line-height: 1.8; color: var(--sub); margin-top: calc(-1 * clamp(10px, 2.5vh, 24px)); }
+.ds-meta dd { color: #333; font-weight: 400; }   /* 아래 설명(.ds-desc)과 같은 색·굵기 */
+.ds-desc { font-size: clamp(11px, .85vw, 13px); line-height: 1.8; color: #333; margin-top: calc(-1 * clamp(10px, 2.5vh, 24px)); }
 body.editing .ds-desc { min-height: 5.25em; }
 
 /* ───── 스크롤바: 가는 회색 선 ───── */
@@ -332,7 +330,7 @@ body.editing .ds-desc { min-height: 5.25em; }
 }
 
 /* 로고 이미지 */
-.logo { display: block; height: clamp(30px, 3.4vw, 52px); width: auto; max-width: 100%; object-fit: contain; }
+.logo { display: block; height: 1.2em;   /* .brand 안: 글자 로고 한 줄과 같은 높이 */ width: auto; max-width: 100%; object-fit: contain; }
 .logo[hidden], .brand-text[hidden], .toolbar [hidden] { display: none !important; }
 
 /* ═════════ 편집 모드 (내 컴퓨터에서만) ═════════ */
@@ -456,12 +454,8 @@ body.view-only .edit-toggle, body.view-only .toolbar, body.view-only .edit-only 
   .brand { font-size: 30px; }
   .tagline { font-size: 13px; }
   .headline { font-size: 14px; margin-top: 14px; }
-  /* 작품 목록: 모바일에서도 오른쪽 아래 (누르기 쉽게 줄 간격 넓게), 설명은 그 왼쪽까지만 */
-  .index { bottom: calc(var(--pad) - 8px + env(safe-area-inset-bottom)); max-height: 50svh; }
-  .ix { padding: 8px 0 8px 12px; gap: 10px; font-size: 12px; }
-  .ix-name { min-width: 0; }
-  .ix.on .ix-n::before { width: 14px; }
-  .info { right: calc(var(--pad) + var(--ixw, 0px) + 16px); }
+  /* 작품 목록: 모바일에선 숨김 (사진을 위아래로 밀어 작품 넘김) → 설명이 화면 폭을 다 씀 */
+  .index { display: none !important; }
 
   /* 위 메뉴 */
   .topnav { padding: calc(14px + env(safe-area-inset-top)) var(--pad) 14px; }
@@ -496,6 +490,7 @@ body.view-only .edit-toggle, body.view-only .toolbar, body.view-only .edit-only 
   .d-meta { display: flex; flex-direction: column; gap: 22px; padding: 32px 0 40px; }
   .d-meta .ds-back { display: none; }   /* 뒤로는 위 메뉴 Work·브라우저 뒤로로 */
   .d-meta .ds-brand { font-size: 30px; }
+  .d-meta .ds-logo { height: 36px; }
   .d-meta .ds-tag { font-size: 13px; margin-top: -14px; }
   .d-meta .ds-meta { font-size: 14px; row-gap: 10px; }
   .d-meta .ds-desc { font-size: 14px; line-height: 1.8; margin-top: 0; }
@@ -506,9 +501,19 @@ body.view-only .edit-toggle, body.view-only .toolbar, body.view-only .edit-only 
   .d-nav-thumb { display: none; }
   .d-nav-btn { padding: 28px var(--gut) calc(28px + env(safe-area-inset-bottom)); }
   .d-nav-txt b { font-size: 18px; }
-  .d-nav-logo { height: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 1ms !important; }
+}
+
+/* 편집: 이전·다음 자리 로고 사진 버튼 (메인·상세 로고와 따로) */
+body.editing .d-nav-tools { display: flex; justify-content: space-between; gap: 12px; padding: 12px var(--gut) 24px; }
+.d-nav-tool { display: flex; gap: 6px; }
+body.editing .d-nav-logo { cursor: pointer; outline: 1px dashed rgba(37,99,235,.45); outline-offset: 4px; border-radius: 2px; }
+body.editing .d-nav-logo:hover { outline-color: var(--edit); }
+
+/* 폰을 가로로 눕혔을 때(폭 820px 초과·높이 낮음)도 작품 목록 숨김 */
+@media (hover: none) and (pointer: coarse) and (max-height: 520px) and (orientation: landscape) {
+  .index { display: none !important; }
 }

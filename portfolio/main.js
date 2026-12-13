@@ -245,7 +245,7 @@
 
   // 사진 고르기 → 줄여서 저장
   // 긴 변 최대 크기 (px) — 고해상도(레티나·4K) 화면에서도 선명하게
-  const MAX = { thumb: 1200, bg: 3840, hero: 3840, photo: 1600, image: 3200, logo: 2000, sideLogo: 2000 };
+  const MAX = { thumb: 1200, bg: 3840, hero: 3840, photo: 1600, image: 3200, logo: 2000, sideLogo: 2000, navLogo: 2000 };
   // 사진 저장: 충분히 작으면 원본 그대로(다시 압축 안 함), 크면 고품질로 줄여서 저장
   const readURL = (blob) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
   async function encodeImage(f, max) {
@@ -357,6 +357,44 @@
 
   const showLogo = (p) => p.logoMode === 'image' && !!p.logo;
 
+  /* 로고 사진: 둘레의 투명 여백을 잘라 내고 보여 줌
+     → 사진마다 여백이 달라도 글자 로고와 같은 높이 안에 꽉 차게 (크기가 들쭉날쭉하지 않게) */
+  const trimCache = new Map();
+  function trimmed(src) {
+    if (!trimCache.has(src)) trimCache.set(src, new Promise((done) => {
+      const im = new Image();
+      im.onload = () => {
+        try {
+          const w = im.naturalWidth, h = im.naturalHeight;
+          const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+          const g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(im, 0, 0);
+          const d = g.getImageData(0, 0, w, h).data;
+          let x0 = w, y0 = h, x1 = -1, y1 = -1;
+          for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+            if (d[(y * w + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+          }
+          if (x1 < 0 || (x0 === 0 && y0 === 0 && x1 === w - 1 && y1 === h - 1)) return done(U(src));   // 여백 없음
+          const o = Object.assign(document.createElement('canvas'), { width: x1 - x0 + 1, height: y1 - y0 + 1 });
+          o.getContext('2d').drawImage(c, -x0, -y0);
+          o.toBlob((b) => done(b ? URL.createObjectURL(b) : U(src)), 'image/png');
+        } catch { done(U(src)); }
+      };
+      im.onerror = () => done(U(src));
+      im.src = U(src);
+    }));
+    return trimCache.get(src);
+  }
+  function setLogo(img, src) {
+    img.dataset.logoSrc = src;
+    img.style.visibility = 'hidden';   // 잘라 낸 뒤에 보이게 (크기가 바뀌며 튀지 않게)
+    trimmed(src).then((u) => {
+      if (img.dataset.logoSrc !== src) return;
+      img.src = u;
+      img.style.visibility = '';
+    });
+  }
+
   /* ═════════ 글자 채우기 ═════════ */
   function fillText(root = document) {
     $$('[data-k]', root).forEach((el) => {
@@ -371,12 +409,11 @@
   }
   function fillInfo() {
     const p = C.projects[target];
-    $('count').textContent = `${String(target + 1).padStart(2, '0')} / ${String(N()).padStart(2, '0')}`;
     fillText(info);
     const useImg = showLogo(p);
     const logo = $('logo');
     logo.hidden = !useImg;
-    if (useImg) logo.src = U(p.logo); else logo.removeAttribute('src');
+    if (useImg) setLogo(logo, p.logo); else logo.removeAttribute('src');
     logo.alt = tr(p, 'brand');
     $('brandText').hidden = useImg;
     $$('[data-act="logoText"], [data-act="logoImg"]').forEach((b) =>
@@ -626,7 +663,7 @@
         <!-- 모바일 전용: 왼쪽 칸 대신 사진 아래에 제목·정보·설명 -->
         <div class="d-meta">
           <button class="ds-back" data-back type="button"><span aria-hidden="true">←</span> Back</button>
-          ${p.sideLogo ? `<img class="ds-logo" src="${U(p.sideLogo)}" alt="">` : `<h2 class="ds-brand" data-k="${k}.brand"></h2>`}
+          ${p.sideLogo ? `<img class="ds-logo" data-logo="side" alt="">` : `<h2 class="ds-brand" data-k="${k}.brand"></h2>`}
           <p class="ds-tag" data-k="${k}.tagline"></p>
           <dl class="ds-meta">
             <dt>Type</dt><dd data-k="${k}.type"></dd>
@@ -652,21 +689,35 @@
         <nav class="d-nav">
           <button class="d-nav-btn prev" data-nav="-1"><span class="d-nav-thumb img"></span><span class="d-nav-txt"><small>← PREV</small><b></b></span></button>
           <button class="d-nav-btn next" data-nav="1"><span class="d-nav-txt"><small>NEXT →</small><b></b></span><span class="d-nav-thumb img"></span></button>
-        </nav>` : ''}
+        </nav>
+        <div class="edit-only d-nav-tools">
+          ${[-1, 1].map((d) => {
+            const qi = (i + d + N()) % N(), q = C.projects[qi];
+            return `<span class="d-nav-tool ${d < 0 ? 'prev' : 'next'}">
+              <button class="ds-btn" data-nav-logo="pick" data-q="${qi}">${q.navLogo ? '이전·다음 로고 바꾸기' : '+ 이전·다음 로고 사진'}</button>
+              ${q.navLogo ? `<button class="ds-btn ghost" data-nav-logo="text" data-q="${qi}">글자로</button>` : ''}
+            </span>`;
+          }).join('')}
+        </div>` : ''}
       </section>`;
     // 맨 아래 이전·다음 작품 (끝에서는 처음으로 돌아감)
     $$('[data-nav]', detail).forEach((b) => {
       const q = C.projects[(i + +b.dataset.nav + N()) % N()];
-      // 이름 자리: 왼쪽 칸 제목 사진 → 메인 로고 사진 → 글자 순서로
-      const logo = q.sideLogo || (showLogo(q) ? q.logo : null), name = b.querySelector('b');
-      if (logo) name.innerHTML = `<img class="d-nav-logo" src="${U(logo)}" alt="">`, name.querySelector('img').alt = q.brand || '';
-      else name.textContent = tr(q, 'brand');
+      // 이름 자리: 이 자리 전용 로고 사진(navLogo)만 씀 — 메인 로고·상세 왼쪽 제목 사진과는 따로
+      const logo = q.navLogo, name = b.querySelector('b');
+      if (logo) {
+        name.innerHTML = '<img class="d-nav-logo" alt="">';
+        const im = name.querySelector('img');
+        im.alt = q.brand || '';
+        setLogo(im, logo);
+      } else name.textContent = tr(q, 'brand');
       // 이름 글꼴·굵기는 메인과 같게 (색은 밝은 바탕이라 그대로 검정)
       const st = q._st?.brand || {};
       name.style.fontFamily = st.font === 'impact' ? IMPACT : '';
       name.style.fontWeight = st.weight || '';
       setImg(b.querySelector('.d-nav-thumb'), q.thumb, q.tone);
     });
+    $$('img[data-logo="side"]', detail).forEach((im) => { im.alt = p.brand || ''; setLogo(im, p.sideLogo); });
     renderSide();
     fillText(detail);
     $$('[data-img]', detail).forEach((el) => {
@@ -720,7 +771,18 @@
   // 이전·다음 작품으로: 살짝 사라졌다가 새 작품이 맨 위부터 나타남 (메인 화면도 같이 그 작품으로)
   let navBusy = false;
   detail.addEventListener('click', (e) => {
+    // 편집: 이전·다음 자리 로고 사진 넣기 / 글자로 (메인·상세 로고와 따로)
+    const nl = e.target.closest('[data-nav-logo]');
+    if (editing && nl) {
+      const key = `projects.${nl.dataset.q}.navLogo`;
+      if (nl.dataset.navLogo === 'text') { set(key, null); save(); renderDetail(); }
+      else pick(key);
+      return;
+    }
     const b = e.target.closest('[data-nav]');
+    if (editing && b && e.target.classList.contains('d-nav-logo')) {   // 편집 중 로고를 누르면 사진 바꾸기
+      return pick(`projects.${(target + +b.dataset.nav + N()) % N()}.navLogo`);
+    }
     if (!b || navBusy) return;
     navBusy = true;
     const to = (target + +b.dataset.nav + N()) % N();
@@ -749,7 +811,7 @@
       <div class="ds-inner">
         <div>
           <button class="ds-back" data-back type="button"><span aria-hidden="true">←</span> Back</button>
-          ${p.sideLogo ? `<img class="ds-logo" src="${U(p.sideLogo)}" alt="">` : `<h2 class="ds-brand" data-k="${k}.brand"></h2>`}
+          ${p.sideLogo ? `<img class="ds-logo" data-logo="side" alt="">` : `<h2 class="ds-brand" data-k="${k}.brand"></h2>`}
           <div class="edit-only ds-title-tools">
             <button class="ds-btn" data-side-logo="pick">${p.sideLogo ? '제목 사진 바꾸기' : '+ 제목 사진'}</button>
             ${p.sideLogo ? '<button class="ds-btn ghost" data-side-logo="text">글자로</button>' : ''}
@@ -764,6 +826,7 @@
         </dl>
         <p class="ds-desc" data-k="${k}.summary"></p>
       </div>`;
+    $$('img[data-logo="side"]', dSide).forEach((im) => { im.alt = p.brand || ''; setLogo(im, p.sideLogo); });
     fillText(dSide);
   }
   dSide.addEventListener('click', (e) => {
@@ -1172,6 +1235,8 @@
     if (saved && saved.projects?.length) C = saved;
     C.profile.behance ??= DEFAULT_CONTENT.profile.behance;
     C.projects.forEach((p) => { p.type ??= '제품 디자인'; p.team ??= '개인'; p.summary ??= '프로젝트를 간단히 설명해 주세요.'; });   // 요약 칸 새 항목
+    // 이전·다음 자리 로고를 따로 떼어 냄: 처음엔 지금 보이던 로고(왼쪽 제목 사진 → 메인 로고)를 복사해 시작, 이후엔 각자 따로 바꿈
+    C.projects.forEach((p) => { if (p.navLogo === undefined) p.navLogo = p.sideLogo || (showLogo(p) ? p.logo : null); });
     target = 0;   // 항상 1번 작품부터
     // 한 번만: 모든 작품을 3번 작품 구성에 맞추기
     if ((C.v || 1) < 2) {
