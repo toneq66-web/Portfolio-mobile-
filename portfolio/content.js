@@ -1,4 +1,4 @@
-/* 포트폴리오 내용 — 2026. 12. 13. 오후 9:45:44 저장
+/* 포트폴리오 내용 — 2026. 12. 13. 오후 9:58:18 저장
    이 파일을 portfolio 폴더의 content.js와 바꿔 넣으세요. */
 
 const DEFAULT_CONTENT = {
@@ -257,7 +257,7 @@ const DEFAULT_CONTENT = {
       "brand": "lightsaver",
       "spark": true,
       "tagline": "안전한 캠핑을 지키는 빛",
-      "headline": "조명의 실용성과 정제된 조형, 그리고 안전 기능을 자연스럽게 더해\n빛과 형태, 안전을 함께 담은 캠핑 조명 오브제.",
+      "headline": "조명의 실용성과 정제된 조형, 그리고 안전 기능을 \n자연스럽게 더해 빛과 형태, 안전을 함께 담은 캠핑 조명 오브제.",
       "thumb": "assets/img/04-lightsaver-thumb.webp",
       "bg": "assets/img/04-lightsaver-bg.webp",
       "tone": "#3a2a1a",
