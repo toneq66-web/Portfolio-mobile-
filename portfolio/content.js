@@ -1,4 +1,4 @@
-/* 포트폴리오 내용 — 2026. 12. 8. 오후 12:59:56 저장
+/* 포트폴리오 내용 — 2026. 12. 13. 오후 9:45:44 저장
    이 파일을 portfolio 폴더의 content.js와 바꿔 넣으세요. */
 
 const DEFAULT_CONTENT = {
@@ -95,12 +95,13 @@ const DEFAULT_CONTENT = {
       "logoMode": "text",
       "type": "사무 용품 디자인",
       "team": "개인",
-      "summary": "ErgoBridge는 인체 공학에 더 가깝게 연결해주는 다리란 의미로, 더 나은 필기 경험을 위한 샤프 펜슬 브랜드입니다.\n\n사람마다 다른 필기구 파지 방식에 비해, 우리가 사용하는 샤프 펜슬들의 그립을 비롯한 전체적인 디자인은 천편일률적입니다. 이로 인해 장기간 필기 시의 피로감이 사람에 따라 매우 빠르게 다가오며 불편함을 호소합니다. 따라서 저는 다양한 파지법을 연구하여 모두에게 적용할 수 있는 최적의 그립 디자인을 찾아내었습니다. \n또한 탈착식 뚜껑은 분실의 위험과 이로 인한 노크 기능의 저하를 일으키기도 합니다. 따라서 ErgoBridge는 탈착식 뚜껑 대신 회전을 통한 개폐 기능을 통해 문제를 해결하였습니다.  \n",
+      "summary": "ErgoBridge는 인체 공학에 더 가깝게 연결해주는 다리란 의미로, 더 나은 필기 경험을 위한 샤프 펜슬 브랜드입니다.\n\n저는 필기 시의 피로감을 줄일 수 있도록, 다양한 파지법을 연구하여 모두에게 적용할 수 있는 최적의 그립 디자인을 찾아내었습니다. \n또한 탈착식 뚜껑은 분실의 위험과 이로 인한 노크 기능의 저하를 일으키기도 합니다. 따라서 ErgoBridge는 탈착식 뚜껑 대신 회전을 통한 개폐 기능을 통해 문제를 해결하였습니다.  ",
       "_st": {
         "brand": {
           "font": "impact"
         }
-      }
+      },
+      "navLogo": null
     },
     {
       "brand": "Piv-Pot",
@@ -154,13 +155,14 @@ const DEFAULT_CONTENT = {
       "type": "리빙 제품 디자인",
       "team": "개인",
       "summary": "Piv-Pot은 화분을 통해 식물을 기르는 과정에서 반드시 필요한 과정인 물받이 교체 과정에서의 흙이나 물이 떨어지는 불편함과, 무게와 미끄러운 표현으로 인한 낙하 위험 사항을 회전 물받이란 매커니즘을 통해 생략할 수 있도록 한 기능성 화분입니다.",
-      "heroGap": true
+      "heroGap": true,
+      "navLogo": null
     },
     {
       "brand": "BIUM",
       "spark": false,
       "tagline": "비우는 삶의 미학",
-      "headline": "비움의 때를 아는 삶의 쾌적함",
+      "headline": "비움의 때를 아는 삶의 쾌적함\n",
       "thumb": "assets/img/03-bium-thumb.webp",
       "bg": "assets/img/03-bium-bg.webp",
       "tone": "#33302c",
@@ -248,13 +250,14 @@ const DEFAULT_CONTENT = {
         }
       },
       "sideLogo": "assets/img/03-bium-sideLogo.png",
-      "heroGap": true
+      "heroGap": true,
+      "navLogo": "assets/img/03-bium-sideLogo.png"
     },
     {
       "brand": "lightsaver",
       "spark": true,
       "tagline": "안전한 캠핑을 지키는 빛",
-      "headline": "조명의 실용성과 정제된 조형.\n여기에 안전 기능을 자연스럽게 더해\n빛과 형태, 안전을 함께 담은 \n\n캠핑 조명 오브제.",
+      "headline": "조명의 실용성과 정제된 조형, 그리고 안전 기능을 자연스럽게 더해\n빛과 형태, 안전을 함께 담은 캠핑 조명 오브제.",
       "thumb": "assets/img/04-lightsaver-thumb.webp",
       "bg": "assets/img/04-lightsaver-bg.webp",
       "tone": "#3a2a1a",
@@ -359,13 +362,14 @@ const DEFAULT_CONTENT = {
       ],
       "sideLogo": "assets/img/04-lightsaver-logo.png",
       "summary": "lightsaver.는 빛으로 안전한 캠핑을 지키는 조명 오브제 프로젝트입니다. \n\n비상시에만 쓸모있는 제품인 안전 제품을 넘어, 모든 캠핑 상황에 필요한 제품을 디자인하였습니다.\nlightsaver는 일산화탄소 감지 기능이 탑재되어있어, 가스 중독으로부터 캠퍼를 지켜주는 천장 조명인 모델 A, 펜던트와, 투척식 소화기가 내장되어있어, 화재 위협에 즉각적으로 대응할 수 있는 탁상 무드 조명인 모델 B, 스탠드로 구성되어있습니다.",
-      "heroGap": true
+      "heroGap": true,
+      "navLogo": "assets/img/04-lightsaver-logo.png"
     },
     {
       "brand": "nook",
       "spark": false,
       "tagline": "My Space, When I need it.",
-      "headline": "때로는 나만의 공간을 원하는 당신에게.",
+      "headline": "때로는 나만의 공간을 원하는 당신에게.\n",
       "thumb": "assets/img/05-nook-thumb.webp",
       "bg": "assets/img/05-nook-bg.webp",
       "tone": "#2c2c33",
@@ -420,23 +424,19 @@ const DEFAULT_CONTENT = {
           "text": null,
           "image": "assets/img/05-nook-s8.webp",
           "gap": true
-        },
-        {
-          "cont": true,
-          "text": null,
-          "image": "assets/img/05-nook-s9.webp"
         }
       ],
       "logoMode": "image",
       "type": "리빙 제품 디자인",
       "team": "개인",
-      "summary": "공용 공유 공간의 확장 기류 속에서도, 때로는 나만의 공간을 원하는 사람들을 위해 누크(nook)를 소개합니다.\n누크는 '누구의 물건이 놓여져 있는가'로 공간의 점유를 나타내는 한국인 특유의 문화를 반영하여, 명확하고, 탄력적인 개인의 공간을 형성하면서도 공용 공간의 장점을 살려줄 수 있는 휴대용 탁상 프로덕트입니다.       \n‘nook’는 아늑하고 사적인 작은 공간을 뜻하며 공용 공간 안에서도 나만의 영역을 만들고자 하는 제품의 의도를 담았습니다.",
+      "summary": "공용 공유 공간의 확장 기류 속에서도, 때로는 나만의 공간을 원하는 사람들을 위해 누크(nook)를 소개합니다.\n누크는 '누구의 물건이 놓여져 있는가'로 공간의 점유를 나타내는 한국인 특유의 문화를 반영하여, 명확하고, 탄력적인 개인의 공간을 형성하면서도 공용 공간의 장점을 살려줄 수 있는 휴대용 탁상 프로덕트입니다.       ",
       "logo": "assets/img/05-nook-logo.png",
       "_st": {
         "headline": {}
       },
       "sideLogo": "assets/img/05-nook-sideLogo.png",
-      "heroGap": true
+      "heroGap": true,
+      "navLogo": "assets/img/05-nook-sideLogo.png"
     }
   ],
   "v": 4
