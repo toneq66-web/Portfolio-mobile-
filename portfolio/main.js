@@ -926,6 +926,53 @@
     refresh();                                       // 상세에서 고친 내용 반영
   }
 
+  // 모바일: 위 메뉴 띠의 실제 높이 → 상세 첫 사진이 그 아래에서 시작 (CSS --navh)
+  const setNavH = () => document.documentElement.style.setProperty('--navh', $('topnav').offsetHeight + 'px');
+  setNavH();
+  if (window.ResizeObserver) new ResizeObserver(setNavH).observe($('topnav'));   // 글꼴이 늦게 와서 높이가 바뀌어도 따라감
+  else addEventListener('resize', setNavH);
+
+  // 모바일: 상세 페이지를 왼쪽 → 오른쪽으로 밀면 메인으로 돌아감 (손가락을 따라 밀려나감)
+  (() => {
+    let x0 = 0, y0 = 0, t0 = 0, dx = 0, mode = '';   // mode: '' 판단 전 · 'x' 옆으로 미는 중 · 'y' 위아래 스크롤
+    const W = () => detail.clientWidth || innerWidth;
+    detail.addEventListener('touchstart', (e) => {
+      if (!zoomed || editing || e.touches.length > 1) { mode = 'y'; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = performance.now(); dx = 0; mode = '';
+    }, { passive: true });
+    detail.addEventListener('touchmove', (e) => {
+      if (mode === 'y') return;
+      const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+      if (!mode) {
+        if (Math.hypot(mx, my) < 10) return;
+        mode = mx > 0 && Math.abs(mx) > Math.abs(my) * 1.3 ? 'x' : 'y';   // 오른쪽으로, 옆 방향이 뚜렷할 때만
+        if (mode === 'y') return;
+        detail.style.transition = 'none';
+      }
+      e.preventDefault();                       // 옆으로 미는 동안엔 위아래 스크롤 막음
+      dx = Math.max(0, mx);
+      detail.style.transform = `translateX(${dx}px)`;
+    }, { passive: false });
+    const end = () => {
+      if (mode !== 'x') { mode = ''; return; }
+      mode = '';
+      const fast = dx / Math.max(1, performance.now() - t0) > 0.5;   // 빠르게 튕기면 짧아도 돌아감
+      detail.style.transition = 'transform 260ms cubic-bezier(.2,.7,.2,1)';
+      if (dx > W() * 0.3 || (fast && dx > 40)) {
+        detail.style.transform = `translateX(${W()}px)`;               // 끝까지 밀어 내고
+        setTimeout(() => {
+          navBack();                                                    // 메인으로 (주소·뒤로가기도 같이)
+          setTimeout(() => { detail.style.transition = 'none'; detail.style.transform = ''; requestAnimationFrame(() => { detail.style.transition = ''; }); }, 500);
+        }, 240);
+      } else {
+        detail.style.transform = '';                                    // 덜 밀었으면 제자리로
+        setTimeout(() => { detail.style.transition = ''; }, 280);
+      }
+    };
+    detail.addEventListener('touchend', end);
+    detail.addEventListener('touchcancel', end);
+  })();
+
   // 배경(큰 이미지)을 눌러도 상세 페이지로
   stage.addEventListener('click', (e) => {
     if (editing || zoomed || e.target.closest('.index')) return;

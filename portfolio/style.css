@@ -471,6 +471,8 @@ body.view-only .edit-toggle, body.view-only .toolbar, body.view-only .edit-only 
     box-shadow: 0 1px 0 var(--line);
   }
   body.detail-on .menu { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* 상세: 첫 사진이 위 메뉴(이름·Work·About) 띠 아래에서 시작 (겹치지 않게) */
+  .detail { padding-top: var(--navh, 68px); }
 
   /* About: 한 줄로 쌓고 글자 조금 크게 */
   .about-inner { grid-template-columns: 1fr; padding: calc(92px + env(safe-area-inset-top)) var(--pad) calc(64px + env(safe-area-inset-bottom)); }
