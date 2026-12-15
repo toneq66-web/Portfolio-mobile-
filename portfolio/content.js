@@ -339,7 +339,7 @@ const DEFAULT_CONTENT = {
       },
       "hero": "assets/img/04-lightsaver-hero.webp",
       "type": "캠핑 조명 디자인",
-      "team": "Team",
+      "team": "팀",
       "flow": [
         {
           "title": "Background"
