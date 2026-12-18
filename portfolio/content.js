@@ -1,4 +1,4 @@
-/* 포트폴리오 내용 — 2026. 12. 13. 오후 9:58:18 저장
+/* 포트폴리오 내용 — 2026. 12. 18. 오후 11:30:09 저장
    이 파일을 portfolio 폴더의 content.js와 바꿔 넣으세요. */
 
 const DEFAULT_CONTENT = {
@@ -13,7 +13,7 @@ const DEFAULT_CONTENT = {
     "sub": "문제에서 시작해, 가치로 완성하다.",
     "body": "저는 문제를 해결하기에 앞서, 문제를 바라보는 방식부터 고민합니다.\n\n당연하게 여겨지는 기존의 관점에 의문을 던지고, 익숙한 문제를 다른 시각으로 재해석합니다. \n때로는 문제를 반대의 관점에서 바라보며 기존에는 발견하지 못했던 새로운 가능성을 찾아냅니다.\n\n이러한 사고를 바탕으로 단순히 형태를 만드는 데 그치지 않고, 논리적인 근거와 실용성을 갖춘 \n디자인을 통해 새로운 가치를 만들어가고자 합니다.",
     "phone": "+82 10-6773-9002",
-    "email": "monkhat0524@gmail.com",
+    "email": "monkhat524@gmail.com",
     "behance": "behance.net/67b26904",
     "experience": [
       {
@@ -152,7 +152,7 @@ const DEFAULT_CONTENT = {
         "tagline": {},
         "headline": {}
       },
-      "type": "리빙 제품 디자인",
+      "type": "리빙 디자인",
       "team": "개인",
       "summary": "Piv-Pot은 화분을 통해 식물을 기르는 과정에서 반드시 필요한 과정인 물받이 교체 과정에서의 흙이나 물이 떨어지는 불편함과, 무게와 미끄러운 표현으로 인한 낙하 위험 사항을 회전 물받이란 매커니즘을 통해 생략할 수 있도록 한 기능성 화분입니다.",
       "heroGap": true,
@@ -240,7 +240,7 @@ const DEFAULT_CONTENT = {
         }
       ],
       "logoMode": "image",
-      "type": "리빙 제품 디자인",
+      "type": "리빙 디자인",
       "team": "팀",
       "summary": "BIUM은 삶의 부담을 줄여 가볍고 자유로운 삶을 위해 설계된 리빙 제품 브랜드로, 넘치는 물건들 사이에서 진정으로 필요한 것을 찾아내고 불필요한 짐을 줄여주는 데 도움을 줍니다. 이 제품은 소비자들이 물건들의 중요성을 깨닫고, 간편함과 실용성을 통해 더 나은 삶을 경험할 수 있도록 돕습니다. \n\nBIUM은 사용자들의 더 가벼우며 자유로운 삶을 위한 파트너로서, 사용자들에게 새로운 인식과 경험을 제공합니다.",
       "logo": "assets/img/03-bium-logo.png",
@@ -252,6 +252,73 @@ const DEFAULT_CONTENT = {
       "sideLogo": "assets/img/03-bium-sideLogo.png",
       "heroGap": true,
       "navLogo": "assets/img/03-bium-sideLogo.png"
+    },
+    {
+      "brand": "Orient",
+      "tagline": "집에서도 진행되는 다리 재활",
+      "headline": "병원의 부담은 줄이고\n환자의 해방감은 다가오고",
+      "thumb": "assets/img/06-orient-thumb.webp",
+      "bg": "assets/img/06-orient-bg.webp",
+      "tone": "#2b2f36",
+      "year": "2026",
+      "role": "Ideation\nModeling\nDirecting\nPrototyping\nEditing",
+      "type": "의료 기기 디자인",
+      "team": "팀",
+      "summary": "다리 재활로 인한 장기 입원은 병원과 환자 모두에게 고통을 줍니다. \n병원에겐 고정 근무 인원 증가와 의료진의 피로 누적, 환자에겐 조기 퇴원 갈망 의지로 인한 비협조와 재활 의지 및 효율 감소 등의 문제가 나타납니다.\n따라서 저희는 재활의 장소를 병원이 아닌 집으로 변경하여, 부상 위험을 최소화할 수 있는 의자의 형태를 통해 앉은 자세로 다리 재활을 도와주며, 최종적으로 완전 회복을 목표로 하는 재활 기기를 디자인하였습니다. \n\n접혀있던 등받이가 펼쳐져 의자로서의 기능이 시작되면, 언제든 측면의 원형 핸드 기어를 누름으로서 재활 시스템이 가동됩니다.\n하단 서랍이 전방으로 천천히 열리며, 안의 재활 장치가 다리가 놓인 형태를 감지하여 관절이 유도됩니다.\n관절에 부착된 스트랩을 각각 허벅지, 종아리에 알맞게 착용한 뒤 프로그램된 재활 시스템을 진행하게 됩니다.\n동작을 함에 있어 부족한 힘은 관절 시스템이 보조해주며, 체계적 시스템과 병원과의 의사소통을 통해 효과적인 재활을 돕습니다.\n\n헤드레스트를 회전시킴에 따라서 상황에 따라 헤드레스트의 기능과 핸들의 기능을 자유롭게 조정할 수 있습니다. \n또한 측면의 핸드기어를 통해 등받이도 자유롭게 조정이 가능하며, 보행기의 도움을 통해 걸을 수 있는 단계에 도달하면, 보행기로서 야간에도 활동할 수 있도록 조명을 통해 보행 약자의 가시성을 강화하였습니다. ",
+      "logoMode": "image",
+      "logo": "assets/img/06-orient-logo.webp",
+      "sections": [
+        {
+          "title": "Background",
+          "text": "내용을 적어주세요.",
+          "image": "assets/img/06-orient-s0.webp"
+        },
+        {
+          "title": "Table Research",
+          "text": "내용을 적어주세요.",
+          "image": "assets/img/06-orient-s1.webp"
+        },
+        {
+          "title": "Market Research",
+          "text": "내용을 적어주세요.",
+          "image": "assets/img/06-orient-s2.webp"
+        },
+        {
+          "cont": true,
+          "text": null,
+          "image": "assets/img/06-orient-s3.webp"
+        },
+        {
+          "text": "내용을 적어주세요.",
+          "image": "assets/img/06-orient-s4.webp",
+          "gap": true
+        },
+        {
+          "title": "Ideation",
+          "text": "내용을 적어주세요.",
+          "image": "assets/img/06-orient-s5.webp"
+        },
+        {
+          "title": "Solution",
+          "text": "내용을 적어주세요.",
+          "image": null
+        },
+        {
+          "title": "Model A: Pendant",
+          "text": "내용을 적어주세요.",
+          "image": null
+        },
+        {
+          "text": "내용을 적어주세요.",
+          "image": null
+        },
+        {
+          "text": "내용을 적어주세요.",
+          "image": null
+        }
+      ],
+      "sideLogo": "assets/img/06-orient-sideLogo.webp",
+      "navLogo": "assets/img/06-orient-sideLogo.webp"
     },
     {
       "brand": "lightsaver",

@@ -72,9 +72,21 @@ const EN_TEXT = {
   "핀업컨셉디자인어워드 Finalist":
     "PIN UP Concept Design Award — Finalist",
 
+  /* Orient */
+  "집에서도 진행되는 다리 재활":
+    "Leg rehabilitation that continues at home",
+  "병원의 부담은 줄이고\n환자의 해방감은 다가오고":
+    "Less burden on hospitals,\nfreedom within reach for patients",
+  "의료 기기 디자인":
+    "Medical Device Design",
+  "다리 재활로 인한 장기 입원은 병원과 환자 모두에게 고통을 줍니다. \n병원에겐 고정 근무 인원 증가와 의료진의 피로 누적, 환자에겐 조기 퇴원 갈망 의지로 인한 비협조와 재활 의지 및 효율 감소 등의 문제가 나타납니다.\n따라서 저희는 재활의 장소를 병원이 아닌 집으로 변경하여, 부상 위험을 최소화할 수 있는 의자의 형태를 통해 앉은 자세로 다리 재활을 도와주며, 최종적으로 완전 회복을 목표로 하는 재활 기기를 디자인하였습니다. \n\n접혀있던 등받이가 펼쳐져 의자로서의 기능이 시작되면, 언제든 측면의 원형 핸드 기어를 누름으로서 재활 시스템이 가동됩니다.\n하단 서랍이 전방으로 천천히 열리며, 안의 재활 장치가 다리가 놓인 형태를 감지하여 관절이 유도됩니다.\n관절에 부착된 스트랩을 각각 허벅지, 종아리에 알맞게 착용한 뒤 프로그램된 재활 시스템을 진행하게 됩니다.\n동작을 함에 있어 부족한 힘은 관절 시스템이 보조해주며, 체계적 시스템과 병원과의 의사소통을 통해 효과적인 재활을 돕습니다.\n\n헤드레스트를 회전시킴에 따라서 상황에 따라 헤드레스트의 기능과 핸들의 기능을 자유롭게 조정할 수 있습니다. \n또한 측면의 핸드기어를 통해 등받이도 자유롭게 조정이 가능하며, 보행기의 도움을 통해 걸을 수 있는 단계에 도달하면, 보행기로서 야간에도 활동할 수 있도록 조명을 통해 보행 약자의 가시성을 강화하였습니다. ":
+    "Long hospital stays for leg rehabilitation are hard on hospitals and patients alike.\nHospitals need more permanent staff while fatigue builds up among medical teams; patients, eager to be discharged early, become less cooperative, and both their motivation and the effectiveness of rehabilitation decline.\nSo we moved rehabilitation from the hospital to the home, designing a device in the form of a chair, which minimizes the risk of injury. It supports leg rehabilitation in a seated position, with full recovery as the ultimate goal.\n\nOnce the folded backrest opens and the device begins to function as a chair, the rehabilitation system can be started at any time by pressing the circular hand gear on the side.\nThe lower drawer slowly opens forward, and the rehabilitation unit inside detects how the legs are positioned and guides its joints into place.\nAfter fitting the straps attached to the joints to the thigh and calf, the user proceeds with the programmed rehabilitation.\nThe joint system makes up for any strength the user lacks during each movement, while a structured program and communication with the hospital support effective rehabilitation.\n\nRotating the headrest lets it switch freely between a headrest and a handle, depending on the situation.\nThe backrest can also be adjusted freely with the hand gear on the side. Once the user reaches the stage of walking with a walker, the device serves as one, with built-in lighting that makes people with limited mobility more visible so they can stay active at night.",
+
   /* Projects */
   "사무 용품 디자인":
     "Stationery Design",
+  "리빙 디자인":
+    "Living Design",
   "리빙 제품 디자인":
     "Living Product Design",
   "캠핑 조명 디자인":
