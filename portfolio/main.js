@@ -129,23 +129,33 @@
   function enOf(o, f) {
     const ko = o?.[f];
     if (lang !== 'en') return ko;
-    if (o?._en?.[f]) return o._en[f];
-    if (typeof ko === 'string' && !NO_TR.has(f)) {
-      const t = enLookup(ko);
-      if (t) return t;
-    }
-    return ko;
+    // 새 번역이 아직 없으면: 한글 칸은 예전에 적은 영어라도, 그것도 없으면 원문
+    return enFresh(o, f) || (typeof ko === 'string' && HANGUL.test(ko) && o._en?.[f]) || ko;
+  }
+  const HANGUL = /[가-힣]/;
+  const same = (a, b) => norm(String(a ?? '')) === norm(String(b ?? ''));
+  // 지금 한국어에 맞는 영어만 돌려줌. 한국어를 고치면 예전 영어(_en·_auto)는 맞지 않는 것으로 봄
+  //  _enKo: 직접 적은 영어가 어떤 한국어를 옮긴 것인지 · _auto: 자동 번역 { ko, en }
+  function enFresh(o, f) {
+    const ko = o?.[f];
+    if (o?._en?.[f] && (o._enKo?.[f] === undefined || same(o._enKo[f], ko))) return o._en[f];
+    if (typeof ko !== 'string' || NO_TR.has(f)) return null;
+    const a = o._auto?.[f];
+    return enLookup(ko) || (a && same(a.ko, ko) ? a.en : null);
   }
   function getText(k) {
     const [o, f] = styleSlot(k);
     return o ? enOf(o, f) : get(k);
   }
   function setText(k, v) {
-    if (lang !== 'en') return set(k, v);
     const [o, f] = styleSlot(k);
     if (!o) return;
-    o._en ??= {};
-    o._en[f] = v;
+    if (lang !== 'en') {
+      if (o._en?.[f] && o._enKo?.[f] === undefined) (o._enKo ??= {})[f] = o[f] ?? '';   // 고치기 전 한국어를 기억
+      return set(k, v);
+    }
+    (o._en ??= {})[f] = v;
+    (o._enKo ??= {})[f] = o[f] ?? '';
   }
   const tr = (o, f) => enOf(o, f) || '';
   function setLang(l) {
@@ -164,22 +174,71 @@
     if (editing && l === 'en') toast('영어로 고치는 중 — 비워 두면 한국어가 보여요');
     if (l === 'en' && EDITABLE) reportUntranslated();
   }
-  // 내 컴퓨터에서만: 영어 번역이 없는 한국어 문장을 알려 줌 (콘솔에 목록)
-  function reportUntranslated() {
+  // 지금 한국어에 맞는 영어가 없는 칸 모으기
+  function untranslated() {
     const miss = [];
     (function walk(o, path) {
       if (!o || typeof o !== 'object') return;
       for (const [f, v] of Object.entries(o)) {
-        if (f === '_st' || f === '_en' || f === 'flow') continue;
+        if (['_st', '_en', '_enKo', '_auto', 'flow'].includes(f)) continue;
         if (typeof v === 'string') {
-          if (v.length < 3000 && /[가-힣]/.test(v) && !NO_TR.has(f) && !o._en?.[f] && !enLookup(v)) miss.push({ 위치: path + f, 문장: v });
+          if (v.length < 3000 && HANGUL.test(v) && !NO_TR.has(f) && !enFresh(o, f)) miss.push({ o, f, v, path: path + f });
         } else walk(v, path + f + '.');
       }
     })(C, '');
+    return miss;
+  }
+  // 내 컴퓨터에서만: 영어 번역이 없는 한국어 문장을 알려 줌 (콘솔에 목록)
+  function reportUntranslated() {
+    const miss = untranslated();
     if (!miss.length) return;
-    console.table(miss);
+    console.table(miss.map((m) => ({ 위치: m.path, 문장: m.v })));
     setTimeout(() => toast(`영어 번역이 없는 문장 ${miss.length}개 (F12 콘솔에 목록)`), 300);
   }
+
+  /* ═════════ 자동 번역 (편집 모드에서만) ═════════
+     Chrome에 들어 있는 번역기를 씀 → 글이 밖으로 나가지 않고, 올린 사이트에선 돌지 않음.
+     결과는 _auto에 저장되어 content.js로 같이 나감. 직접 적은 영어(_en)와 사전(content-en.js)이 늘 먼저 */
+  let translator = null, trJob = null, trTimer;
+  function getTranslator() {
+    if (!('Translator' in self)) return Promise.resolve(null);
+    return (translator ??= Translator.create({
+      sourceLanguage: 'ko', targetLanguage: 'en',
+      monitor: (m) => m.addEventListener('downloadprogress', (e) => {
+        if (e.loaded < 1) toast(`번역기 준비 중… ${Math.round(e.loaded * 100)}%`);
+      }),
+    }).catch((e) => { console.warn('자동 번역을 쓸 수 없음:', e); translator = null; return null; }));   // 다음 번에 다시 시도
+  }
+  async function toEnglish(t, ko, f) {
+    if (f === 'headline') return (await t.translate(ko.replace(/\s+/g, ' ').trim())).trim();   // 한 문장을 줄만 나눈 것 → 이어서 번역
+    const out = [];
+    for (const line of ko.split('\n')) out.push(HANGUL.test(line) ? (await t.translate(line.trim())).trim() : line);
+    return out.join('\n');
+  }
+  // 빠진 번역을 모두 채움. 이미 도는 중이면 그 작업을 같이 기다림
+  function autoTranslate() {
+    return (trJob ??= (async () => {
+      const root = C;
+      let n = 0;
+      if (!untranslated().length) return;
+      const t = await getTranslator();
+      if (!t) return;
+      const failed = new Set();
+      for (let m; C === root && (m = untranslated().find((x) => !failed.has(x.path + x.v)));) {
+        try {
+          const en = await toEnglish(t, m.v, m.f);
+          if (!en) throw new Error('빈 번역');
+          (m.o._auto ??= {})[m.f] = { ko: m.v, en };   // 그사이 또 고쳤으면 맞지 않는 번역이라 다시 돎
+          n++;
+        } catch (e) { console.warn('번역 실패:', m.path, e); failed.add(m.path + m.v); }
+      }
+      if (!n || C !== root) return;
+      save();
+      if (lang === 'en') fillText();
+      setTimeout(() => toast(`영어 번역 ${n}개 반영됨`), 700);
+    })().finally(() => { trJob = null; }));
+  }
+  const queueTranslate = () => { clearTimeout(trTimer); trTimer = setTimeout(autoTranslate, 1200); };   // 입력이 멈추면
 
   /* ═════════ 이미지 (일반 / 크롭) ═════════ */
   const sizes = {};
@@ -335,7 +394,7 @@
   }
 
   // 폰용 작은 사진(가로 1200px)이 따로 있는 파일 → 화면이 좁으면 그걸 받음 (assets/img/이름-m.webp)
-  const SMALL = new Set(["01-ergobridge-s0.webp", "01-ergobridge-s1.webp", "02-piv-pot-s0.webp", "02-piv-pot-s1.webp", "02-piv-pot-s2.webp", "02-piv-pot-s3.webp", "02-piv-pot-s4.webp", "03-bium-s0.webp", "03-bium-s1.webp", "03-bium-s10.webp", "03-bium-s11.webp", "03-bium-s12.webp", "03-bium-s2.webp", "03-bium-s3.webp", "03-bium-s4.webp", "03-bium-s5.webp", "03-bium-s6.webp", "03-bium-s7.webp", "03-bium-s8.webp", "03-bium-s9.webp", "04-lightsaver-hero.webp", "04-lightsaver-s0.webp", "04-lightsaver-s1.webp", "04-lightsaver-s2.webp", "04-lightsaver-s4.webp", "04-lightsaver-s5.webp", "04-lightsaver-s6.webp", "04-lightsaver-s7.webp", "05-nook-s0.webp", "05-nook-s1.webp", "05-nook-s2.webp", "05-nook-s3.webp", "05-nook-s4.webp", "05-nook-s5.webp", "05-nook-s6.webp", "05-nook-s7.webp", "05-nook-s8.webp", "05-nook-s9.webp", "06-orient-s0.webp", "06-orient-s1.webp", "06-orient-s2.webp", "06-orient-s3.webp", "06-orient-s4.webp", "06-orient-s5.webp"]);
+  const SMALL = new Set(["01-ergobridge-s0.webp", "01-ergobridge-s1.webp", "02-piv-pot-s0.webp", "02-piv-pot-s1.webp", "02-piv-pot-s2.webp", "02-piv-pot-s3.webp", "02-piv-pot-s4.webp", "03-bium-s0.webp", "03-bium-s1.webp", "03-bium-s10.webp", "03-bium-s11.webp", "03-bium-s12.webp", "03-bium-s2.webp", "03-bium-s3.webp", "03-bium-s4.webp", "03-bium-s5.webp", "03-bium-s6.webp", "03-bium-s7.webp", "03-bium-s8.webp", "03-bium-s9.webp", "04-lightsaver-hero.webp", "04-lightsaver-s0.webp", "04-lightsaver-s1.webp", "04-lightsaver-s2.webp", "04-lightsaver-s4.webp", "04-lightsaver-s5.webp", "04-lightsaver-s6.webp", "04-lightsaver-s7.webp", "05-nook-s0.webp", "05-nook-s1.webp", "05-nook-s2.webp", "05-nook-s3.webp", "05-nook-s4.webp", "05-nook-s5.webp", "05-nook-s6.webp", "05-nook-s7.webp", "05-nook-s8.webp", "05-nook-s9.webp", "06-orient-s0.webp", "06-orient-s1.webp", "06-orient-s2.webp", "06-orient-s3.webp", "06-orient-s4.webp", "06-orient-s5.webp", "07-cozybot-s0.webp", "07-cozybot-s1.webp", "07-cozybot-s2.webp", "07-cozybot-s3.webp", "07-cozybot-s4.webp", "07-cozybot-s5.webp", "07-cozybot-s6.webp", "07-cozybot-s7.webp", "07-cozybot-s8.webp"]);
   function srcsetFor(src) {
     const f = typeof src === 'string' && /^assets\/img\/([^/]+\.webp)$/.exec(src);
     if (!f || !SMALL.has(f[1])) return '';
@@ -1001,6 +1060,9 @@
     fillText(document.querySelector('.contact'));
     $('editToggle').textContent = on ? '✎ 편집 중' : '✎ 편집';
     setEditable();
+    if (!on) return;
+    if ('Translator' in self) autoTranslate();       // 편집을 켤 때 빠진 번역부터 채움
+    else toast('이 브라우저는 자동 번역이 안 돼요. Chrome에서 열어 주세요');
   }
   $('editToggle').addEventListener('click', () => setEditing(!editing));
 
@@ -1110,6 +1172,7 @@
       if (rk === resolve(k)) el.textContent = v;
     });
     save();
+    queueTranslate();
   });
   // 붙여넣기는 글자만
   document.addEventListener('paste', (e) => {
@@ -1261,14 +1324,21 @@
     });
   }
 
-  function exportFile() {
+  async function exportFile() {
+    // 방금 고친 글의 번역까지 끝내고 저장 (번역기가 멈춰도 20초 뒤엔 저장)
+    clearTimeout(trTimer);
+    if (untranslated().length && 'Translator' in self) {
+      toast('영어 번역 중…');
+      await Promise.race([autoTranslate().then(() => untranslated().length && autoTranslate()), new Promise((ok) => setTimeout(ok, 20000))]);
+    }
+    const left = untranslated().length;
     const txt = `/* 포트폴리오 내용 — ${new Date().toLocaleString('ko-KR')} 저장\n   이 파일을 portfolio 폴더의 content.js와 바꿔 넣으세요. */\n\nconst DEFAULT_CONTENT = ${JSON.stringify(C, null, 2)};\n`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([txt], { type: 'text/javascript' }));
     a.download = 'content.js';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast('content.js 내려받음');
+    toast(left ? `content.js 내려받음 (영어 번역 없는 문장 ${left}개)` : 'content.js 내려받음');
     const files = [];
     JSON.stringify(C, (k, v) => { if (v && v.media) files.push(v.name); return v; });
     if (files.length) setTimeout(() => alert(

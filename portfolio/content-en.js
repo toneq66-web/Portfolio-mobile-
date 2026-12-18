@@ -1,7 +1,7 @@
 /* 영어 번역 사전 — 한국어 원문 → 영어
    EN을 누르면, 편집 모드에서 직접 적은 영어(_en)가 없을 때 여기서 찾아 보여 줌.
    작품 이름(brand)·제목(title)·이름(name)은 번역하지 않음.
-   한국어 원문을 고치면 번역이 끊기니, 그때는 EN 상태에서 편집 모드로 영어를 직접 적거나 여기에 추가. */
+   한국어 원문을 고치면 편집 화면이 자동 번역(_auto)으로 채움. 다듬은 번역을 여기에 추가하면 그게 먼저 보임. */
 const EN_TEXT = {
   /* About */
   "문제에서 시작해, 가치로 완성하다.": "Starting from the problem, finishing with value.",
@@ -61,6 +61,8 @@ const EN_TEXT = {
     "Green Design Workshop — Kookmin Univ. Industrial Design × Shibaura Institute of Technology (Japan)",
   "시사저널 스포츠 마케팅 교육 with FC서울 3팀 2조 조장":
     "Sisa Journal Sports Marketing Program with FC Seoul — Team Leader, Team 3 Group 2",
+  "시사저널 스포츠 마케팅 교육 with FC서울 조장":
+    "Sisa Journal Sports Marketing Program with FC Seoul — Team Leader",
   "강원디자인전람회 입선(ErgoBridge)":
     "Gangwon Design Exhibition — Selected (ErgoBridge)",
   "강원디자인전람회 입선(Piv-Pot)":
@@ -71,6 +73,16 @@ const EN_TEXT = {
     "Grand Prize, Sisa Journal Sports Marketing Program with FC Seoul",
   "핀업컨셉디자인어워드 Finalist":
     "PIN UP Concept Design Award — Finalist",
+
+  /* Cozybot */
+  "누구보다 아늑한 평생 친구":
+    "A lifelong friend, cozier than any other",
+  "혼자 남겨진 반려견에게는\n누군가가 꼭 필요합니다":
+    "A dog left home alone\nneeds someone by its side",
+  "로봇 디자인":
+    "Robot Design",
+  "Cozybot은 현대 1인 가구의 애완견에게 걸맞는 평생 친구라는 컨셉으로 디자인한 애완견 반려 로봇입니다. \n최근 1인 가구와 반려견의 증가가 맞물려, 혼자 있는 시간이 많아진 반려견을 위해 집과 교육자, 관리자의 역할이 결합된 로봇입니다.\n양반다리를 한 인간의 형태에서 모티프를 얻어 강아지가 친숙하게 접근할 수 있도록 디자인하였으며 간단한 훈련과 활동, 식사 교육, 건강 관리 등을 주인이 없을 때에도 진행할 수 있습니다. ":
+    "Cozybot is a companion robot for dogs, designed around the concept of a lifelong friend for dogs in today's single-person households.\nAs both single-person households and pet dogs increase, more dogs spend long hours alone. Cozybot combines the roles of home, trainer, and caretaker for them.\nIts form is inspired by a person sitting cross-legged, so dogs can approach it with ease. Even when the owner is away, it can carry out simple training and activities, mealtime training, and health care.",
 
   /* Orient */
   "집에서도 진행되는 다리 재활":

@@ -1,4 +1,4 @@
-/* 포트폴리오 내용 — 2026. 12. 18. 오후 11:30:09 저장
+/* 포트폴리오 내용 — 2026. 12. 19. 오전 3:04:14 저장
    이 파일을 portfolio 폴더의 content.js와 바꿔 넣으세요. */
 
 const DEFAULT_CONTENT = {
@@ -38,7 +38,7 @@ const DEFAULT_CONTENT = {
       },
       {
         "year": "2025",
-        "text": "시사저널 스포츠 마케팅 교육 with FC서울 3팀 2조 조장"
+        "text": "시사저널 스포츠 마케팅 교육 with FC서울 조장"
       }
     ],
     "award": [
@@ -157,6 +157,86 @@ const DEFAULT_CONTENT = {
       "summary": "Piv-Pot은 화분을 통해 식물을 기르는 과정에서 반드시 필요한 과정인 물받이 교체 과정에서의 흙이나 물이 떨어지는 불편함과, 무게와 미끄러운 표현으로 인한 낙하 위험 사항을 회전 물받이란 매커니즘을 통해 생략할 수 있도록 한 기능성 화분입니다.",
       "heroGap": true,
       "navLogo": null
+    },
+    {
+      "brand": "Cozybot",
+      "tagline": "누구보다 아늑한 평생 친구",
+      "headline": "혼자 남겨진 반려견에게는\n누군가가 꼭 필요합니다",
+      "thumb": "assets/img/07-cozybot-thumb.webp",
+      "bg": "assets/img/07-cozybot-bg.webp",
+      "tone": "#2b2f36",
+      "year": "2024",
+      "role": "Ideation\nStructure Design\nModeling\nRendering\nBranding",
+      "type": "로봇 디자인",
+      "team": "개인",
+      "summary": "Cozybot은 현대 1인 가구의 애완견에게 걸맞는 평생 친구라는 컨셉으로 디자인한 애완견 반려 로봇입니다. \n최근 1인 가구와 반려견의 증가가 맞물려, 혼자 있는 시간이 많아진 반려견을 위해 집과 교육자, 관리자의 역할이 결합된 로봇입니다.\n양반다리를 한 인간의 형태에서 모티프를 얻어 강아지가 친숙하게 접근할 수 있도록 디자인하였으며 간단한 훈련과 활동, 식사 교육, 건강 관리 등을 주인이 없을 때에도 진행할 수 있습니다. ",
+      "logoMode": "image",
+      "logo": "assets/img/07-cozybot-logo.webp",
+      "sections": [
+        {
+          "title": "Overview",
+          "text": "내용을 적어주세요.",
+          "image": "assets/img/07-cozybot-s0.webp",
+          "gap": true
+        },
+        {
+          "title": "Problem",
+          "text": "내용을 적어주세요.",
+          "image": "assets/img/07-cozybot-s1.webp",
+          "gap": true
+        },
+        {
+          "title": "Solution",
+          "text": "내용을 적어주세요.",
+          "image": "assets/img/07-cozybot-s2.webp",
+          "gap": true
+        },
+        {
+          "cont": true,
+          "text": null,
+          "image": "assets/img/07-cozybot-s3.webp",
+          "gap": true
+        },
+        {
+          "cont": true,
+          "text": null,
+          "image": "assets/img/07-cozybot-s4.webp",
+          "gap": true
+        },
+        {
+          "cont": true,
+          "text": null,
+          "image": "assets/img/07-cozybot-s5.webp"
+        },
+        {
+          "cont": true,
+          "text": null,
+          "image": "assets/img/07-cozybot-s6.webp"
+        },
+        {
+          "cont": true,
+          "text": null,
+          "image": "assets/img/07-cozybot-s7.webp"
+        },
+        {
+          "cont": true,
+          "text": null,
+          "image": "assets/img/07-cozybot-s8.webp",
+          "gap": true
+        },
+        {
+          "cont": true,
+          "text": null,
+          "image": {
+            "media": "mxt9py332pnz",
+            "name": "07-cozybot.gif",
+            "kind": "gif"
+          }
+        }
+      ],
+      "sideLogo": "assets/img/07-cozybot-logo.webp",
+      "heroGap": true,
+      "navLogo": "assets/img/07-cozybot-logo.webp"
     },
     {
       "brand": "BIUM",
